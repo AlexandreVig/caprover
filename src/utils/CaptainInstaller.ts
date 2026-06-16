@@ -246,8 +246,9 @@ function checkPortOrThrow(ipAddr: string, portToTest: number) {
             reject(new Error(`Port timed out: ${portToTest}`))
         }, 5000)
 
+        const formattedAddr = ipAddr.includes(':') ? `[${ipAddr}]` : ipAddr
         request(
-            `http://${ipAddr}:${portToTest}`,
+            `http://${formattedAddr}:${portToTest}`,
             function (error, response, body) {
                 if (finished) {
                     return
@@ -315,7 +316,8 @@ export function install() {
             }
 
             try {
-                const externalIpFetched = externalIp.publicIpv4()
+                const externalIpFetched =
+                    externalIp.publicIpv4() || externalIp.publicIpv6()
                 if (externalIpFetched) {
                     return externalIpFetched
                 }
