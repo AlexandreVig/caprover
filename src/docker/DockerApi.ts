@@ -128,7 +128,7 @@ class DockerApi {
         const advertiseAddr = `${ip}:${port}`
 
         const swarmOptions = {
-            ListenAddr: `0.0.0.0:${port}`,
+            ListenAddr: `[::]:${port}`,
             AdvertiseAddr: advertiseAddr,
             ForceNewCluster: false,
         }
