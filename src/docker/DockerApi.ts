@@ -1278,6 +1278,14 @@ class DockerApi {
                                 CheckDuplicate: true,
                                 Driver: 'overlay',
                                 Attachable: true,
+                                EnableIPv6: true,
+                                IPAM: {
+                                    Driver: 'default',
+                                    Config: [
+                                        { Subnet: '10.0.9.0/24' },
+                                        { Subnet: 'fd00:ca::/64' },
+                                    ],
+                                },
                             },
                             networkOverride
                         )
