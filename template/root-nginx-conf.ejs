@@ -4,9 +4,11 @@
 
         # Catch all HTTP
         listen       80;
+        listen       [::]:80;
 
         # Catch all HTTPS
         listen              443 ssl;
+        listen              [::]:443 ssl;
         ssl_certificate     <%-fake.crtPath%>;
         ssl_certificate_key <%-fake.keyPath%>;
 
@@ -40,6 +42,7 @@
     server {
 
 	listen       80;
+    listen       [::]:80;
 	client_max_body_size 300m;
 
 	gzip on;
@@ -73,6 +76,7 @@
         if (captain.hasRootSsl) {
     %>
         listen              443 ssl;
+        listen              [::]:443 ssl;
         ssl_certificate     <%-captain.crtPath%>;
         ssl_certificate_key <%-captain.keyPath%>;
 
@@ -128,12 +132,14 @@
     server {
 
         listen       80;
+        listen       [::]:80;
         client_max_body_size 500m;
 
     <%
         if (registry.hasRootSsl) {
     %>
         listen              443 ssl;
+        listen              [::]:443 ssl;
         ssl_certificate     <%-registry.crtPath%>;
         ssl_certificate_key <%-registry.keyPath%>;
     <%
